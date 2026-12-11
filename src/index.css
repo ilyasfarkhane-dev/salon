@@ -825,3 +825,14 @@ img { max-width: 100%; display: block; }
 .st-foot { font-size: .78rem; }
 @media (max-width: 960px) { .st-kpis { grid-template-columns: repeat(2, 1fr); } .st-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .st-donut { grid-template-columns: 1fr; justify-items: center; } .st-donut ul { width: 100%; } .st-kpi b { font-size: 1.6rem; } }
+
+/* Fixed mobile scale: no pinch/double-tap zoom, no focus-zoom, no sideways scroll */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+html, body, #root { max-width: 100%; overflow-x: clip; }
+.ad, .ad-main, .ad-card, .st, .st-grid > *, .ad-content > * { min-width: 0; max-width: 100%; }
+.ad { overflow-x: clip; }
+.ad-main img, .ad-main svg { max-width: 100%; }
+@media (max-width: 960px) {
+  input, select, textarea { font-size: 16px !important; }
+  .ad-heat, .st-heat { max-width: 100%; }
+}
