@@ -141,18 +141,14 @@ export default function BookingPage({ initialService, onClose }) {
   const submit = async (e) => {
     e.preventDefault();
     setStatus({ state: 'sending', msg: '' });
-    // Open the WhatsApp tab right now (inside the click) so browsers don't block it.
-    const wa = site.whatsapp ? window.open('', '_blank') : null;
     try {
       const res = await createBooking({
         service: service.name, serviceId: service.id, duration: service.duration,
         stylist: stylistId, stylistName, date, time, ...form, website: form.website || '',
       });
-      if (wa) wa.location.href = waUrl(res.id);
       setStatus({ state: 'done', msg: res.id });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
-      if (wa) wa.close();
       setStatus({ state: 'error', msg: err.message });
     }
   };
