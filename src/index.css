@@ -836,3 +836,25 @@ html, body, #root { max-width: 100%; overflow-x: clip; }
   input, select, textarea { font-size: 16px !important; }
   .ad-heat, .st-heat { max-width: 100%; }
 }
+
+/* Admin mobile: column must never grow past the screen */
+@media (max-width: 960px) {
+  .ad { grid-template-columns: minmax(0, 1fr); width: 100%; }
+  .ad-main { width: 100%; padding-inline: 1rem; }
+  .ad-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ad-side { width: 100%; }
+  .ad-side__foot { flex-wrap: wrap; }
+  .ad-toolbar > * { min-width: 0; }
+  .ad-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .ad-seg::-webkit-scrollbar { display: none; }
+  .ad-search { flex: 1 1 100%; }
+  .ad-toolbar select { flex: 1 1 140px; width: 100%; }
+  .ad-res { min-width: 0; }
+  .ad-res__main, .ad-res__meta, .ad-res__contact a { min-width: 0; overflow-wrap: anywhere; }
+  .ad-res__contact a { max-width: 100%; }
+  .ad-res__actions .ad-btn { flex: 1 1 auto; white-space: normal; text-align: center; }
+  .st-grid, .st-grid > *, .ad-card { min-width: 0; }
+  .ad-card { overflow-x: auto; }
+  .st-table { display: block; overflow-x: auto; }
+}
