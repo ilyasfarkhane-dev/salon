@@ -3,7 +3,7 @@ import Header from './components/Header';
 import BookingPage from './components/BookingPage';
 import { useScrollFx } from './scrollFx';
 import {
-  Hero, Marquee, Story, Services, Gallery, Stylists, Salon, Newsletter, ClosingCta, Footer,
+  Hero, Marquee, Story, Services, Gallery, Stylists, Salon, ClosingCta, Footer,
 } from './components/Sections';
 
 const Admin = lazy(() => import('./components/Admin'));
@@ -44,7 +44,6 @@ export default function App() {
         <Gallery />
         <Stylists />
         <Salon />
-        <Newsletter />
         <ClosingCta onBook={openBooking} />
       </main>
       <Footer onBook={openBooking} />

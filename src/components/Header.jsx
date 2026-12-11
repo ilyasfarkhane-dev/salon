@@ -1,6 +1,6 @@
 import Logo from './Logo';
 import { useEffect, useState } from 'react';
-import { site, services } from '../siteConfig';
+import { services } from '../siteConfig';
 
 export default function Header({ onBook }) {
   const [scrolled, setScrolled] = useState(false);

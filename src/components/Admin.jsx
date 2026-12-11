@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase, SUPABASE_ON } from '../supabase';
 import { ymd, parseYmd } from '../booking';
 import AdminContent from './AdminContent';
+import AdminStats from './AdminStats';
 import Logo from './Logo';
 import { site } from '../siteConfig';
 
@@ -237,6 +238,7 @@ export default function Admin() {
   const [isAdmin, setIsAdmin] = useState(null);
   const [tab, setTab] = useState('reservations');
   const [toast, setToast] = useState('');
+  const [adminErr, setAdminErr] = useState('');
 
   useEffect(() => {
     if (!SUPABASE_ON) return undefined;
@@ -247,7 +249,7 @@ export default function Admin() {
 
   useEffect(() => {
     if (!session) { setIsAdmin(null); return; }
-    supabase.rpc('is_admin').then(({ data }) => setIsAdmin(Boolean(data)));
+    supabase.rpc('is_admin').then(({ data, error }) => { setAdminErr(error ? error.message : ''); setIsAdmin(Boolean(data)); });
   }, [session]);
 
   useEffect(() => {
@@ -261,7 +263,7 @@ export default function Admin() {
   if (!session) return <div className="ad"><Login /></div>;
   if (isAdmin === null) return <div className="ad ad--center"><p className="ad-muted">Vérification des accès…</p></div>;
 
-  const tabs = [['reservations', 'Rendez-vous', '📅'], ['content', 'Contenu du site', '✎']];
+  const tabs = [['reservations', 'Rendez-vous', '📅'], ['stats', 'Statistiques', '📊'], ['content', 'Contenu du site', '✎']];
 
   return (
     <div className="ad">
@@ -280,11 +282,11 @@ export default function Admin() {
       </aside>
       <main className="ad-main">
         <header className="ad-head">
-          <h1>{tab === 'reservations' ? 'Rendez-vous' : 'Contenu du site'}</h1>
+          <h1>{tab === 'reservations' ? 'Rendez-vous' : tab === 'stats' ? 'Statistiques' : 'Contenu du site'}</h1>
         </header>
         {!isAdmin ? (
-          <p className="ad-err">Ce compte n’est pas dans la liste de l’équipe. Ajoutez-le à la table <code>admins</code> (voir supabase/schema.sql).</p>
-        ) : tab === 'reservations' ? <Reservations notify={setToast} /> : <AdminContent notify={setToast} />}
+          <p className="ad-err">Ce compte n’est pas dans la liste de l’équipe. Ajoutez-le à la table <code>admins</code> (voir supabase/schema.sql).{adminErr && <><br />Détail technique : {adminErr}</>}<br />Connecté en tant que {session.user.email}</p>
+        ) : tab === 'reservations' ? <Reservations notify={setToast} /> : tab === 'stats' ? <AdminStats /> : <AdminContent notify={setToast} />}
       </main>
       {toast && <div className="ad-toast" role="status">{toast}</div>}
     </div>

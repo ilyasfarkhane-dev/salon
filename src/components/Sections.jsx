@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Img from './Img';
 import {
-  site, hero, story, services, stylists, levels,
+  site, hero, story, services, stylists,
   clientPhotos, salonPhotos, hours,
 } from '../siteConfig';
 
-const LEVEL_CLASS = ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'emerald', 'ruby'];
 
 export function Hero({ onBook }) {
   const [videoFailed, setVideoFailed] = useState(false);
@@ -193,19 +192,15 @@ export function Stylists() {
       <div className="container">
         <div className="section__head" data-stagger="up">
           <p className="eyebrow">Faites connaissance avec nos stylistes</p>
-          <h2>Un savoir-faire spécialisé à chaque niveau</h2>
+          <h2>Des mains expertes à votre service</h2>
           <p className="lead">
-            Notre équipe est organisée en {levels.length} niveaux, des jeunes stylistes talentueux aux
-            maîtres coloristes, pour répondre à chaque prestation et à chaque budget.
+            Une équipe passionnée et spécialisée, pour répondre à chaque prestation et à chaque envie.
           </p>
         </div>
         <div className="stylists" data-stagger="up">
           {stylists.map((s) => (
             <article key={s.id} className="stylist">
               <Frame src={s.image} label={s.name} ar="3/4" speed={0.05} />
-              <span className={`badge badge--${LEVEL_CLASS[s.level - 1]}`}>
-                Niveau {s.level} · {levels[s.level - 1]}
-              </span>
               <h3>{s.name}</h3>
               <p>{s.specialty}</p>
             </article>
@@ -229,29 +224,6 @@ export function Salon() {
             <Frame key={p.label} src={p.image} label={p.label} ar="4/3" speed={0.07} />
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function Newsletter() {
-  const [done, setDone] = useState(false);
-  return (
-    <section className="section section--gold">
-      <div className="container narrow center" data-stagger="up">
-        <h2>Restez <em>informé(e)</em></h2>
-        <p>Tendances, promotions et conseils de coiffage, directement dans votre boîte mail.</p>
-        {done ? (
-          <p className="ok">Merci ! Vous êtes bien inscrit(e).</p>
-        ) : (
-          <form className="newsletter" onSubmit={(e) => { e.preventDefault(); setDone(true); }}>
-            <input type="email" required placeholder="Votre e-mail" aria-label="E-mail" />
-            <button className="btn btn--dark">S’inscrire</button>
-            <label className="consent">
-              <input type="checkbox" required /> J’accepte de recevoir des e-mails.
-            </label>
-          </form>
-        )}
       </div>
     </section>
   );

@@ -59,17 +59,14 @@ export const services = [
   { id: 'styling', name: 'Coiffage', desc: 'Brushings, boucles et chignons pour vos événements ou simplement pour le plaisir.', duration: 60, price: 'dès 50 $', image: u('1580618672591-eb180b1a973f') },
 ];
 
-// Stylist levels. Replace the names with your team.
-export const levels = ['Bronze', 'Argent', 'Or', 'Platine', 'Diamant', 'Émeraude', 'Rubis'];
-
 export const stylists = [
-  { id: 's1', name: 'Styliste Un', level: 1, specialty: 'Coupes & coiffage', image: u('1580489944761-15a19d654956', 600) },
-  { id: 's2', name: 'Styliste Deux', level: 2, specialty: 'Couleur & mèches', image: u('1563170446-9c3c0622d8a9', 600) },
-  { id: 's3', name: 'Styliste Trois', level: 3, specialty: 'Balayage', image: u('1440589473619-3cde28941638', 600) },
-  { id: 's4', name: 'Styliste Quatre', level: 4, specialty: 'Extensions', image: u('1502823403499-6ccfcf4fb453', 600) },
-  { id: 's5', name: 'Styliste Cinq', level: 5, specialty: 'Corrections de couleur', image: u('1558730234-d8b2281b0d00', 600) },
-  { id: 's6', name: 'Styliste Six', level: 6, specialty: 'Blonds naturels', image: u('1768247695735-e10baa73e917', 600) },
-  { id: 's7', name: 'Styliste Sept', level: 7, specialty: 'Maître coloriste', image: u('1521146764736-56c929d59c83', 600) },
+  { id: 's1', name: 'Styliste Un', specialty: 'Coupes & coiffage', image: u('1580489944761-15a19d654956', 600) },
+  { id: 's2', name: 'Styliste Deux', specialty: 'Couleur & mèches', image: u('1563170446-9c3c0622d8a9', 600) },
+  { id: 's3', name: 'Styliste Trois', specialty: 'Balayage', image: u('1440589473619-3cde28941638', 600) },
+  { id: 's4', name: 'Styliste Quatre', specialty: 'Extensions', image: u('1502823403499-6ccfcf4fb453', 600) },
+  { id: 's5', name: 'Styliste Cinq', specialty: 'Corrections de couleur', image: u('1558730234-d8b2281b0d00', 600) },
+  { id: 's6', name: 'Styliste Six', specialty: 'Blonds naturels', image: u('1768247695735-e10baa73e917', 600) },
+  { id: 's7', name: 'Styliste Sept', specialty: 'Maître coloriste', image: u('1521146764736-56c929d59c83', 600) },
 ];
 
 // Paste REAL client reviews here (with permission). Leave the array empty to hide the section.

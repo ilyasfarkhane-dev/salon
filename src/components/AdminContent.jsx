@@ -53,10 +53,9 @@ const SECTIONS = [
   },
   {
     key: 'stylists', label: 'Équipe', hint: 'Les stylistes proposées à la réservation.', list: true, itemLabel: 'Styliste',
-    title: (i) => i.name, blank: () => ({ id: '', name: '', level: 1, specialty: '', image: '' }),
+    title: (i) => i.name, blank: () => ({ id: '', name: '', specialty: '', image: '' }),
     fields: [
       { k: 'name', l: 'Nom' },
-      { k: 'level', l: 'Niveau', type: 'level' },
       { k: 'specialty', l: 'Spécialité' },
       { k: 'image', l: 'Photo', type: 'image' },
     ],
@@ -129,12 +128,6 @@ function Field({ f, value, onChange }) {
   let input;
   if (f.type === 'textarea') {
     input = <textarea id={id} rows={4} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />;
-  } else if (f.type === 'level') {
-    input = (
-      <select id={id} value={value} onChange={(e) => onChange(Number(e.target.value))}>
-        {cfg.levels.map((n, i) => <option key={n} value={i + 1}>Niveau {i + 1} · {n}</option>)}
-      </select>
-    );
   } else if (f.type === 'image') {
     input = <ImageInput id={id} value={value} onChange={onChange} />;
   } else {

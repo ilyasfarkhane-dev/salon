@@ -3,6 +3,7 @@
 -- ---------- Table privileges ----------
 -- Newer Supabase projects do not auto-grant new tables to the API roles.
 -- RLS policies above still decide WHICH rows each role can touch.
+grant execute on function public.is_admin() to authenticated;
 grant select on public.admins to authenticated;
 grant select, insert, update, delete on public.reservations to authenticated;
 grant select on public.site_content to anon, authenticated;

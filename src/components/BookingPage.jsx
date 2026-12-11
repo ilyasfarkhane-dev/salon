@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { site, services, stylists, levels, MAX_DAYS_AHEAD } from '../siteConfig';
+import { site, services, stylists, MAX_DAYS_AHEAD } from '../siteConfig';
 import { fetchBookedSlots, createBooking, BACKEND_READY } from '../api';
 import { freeSlots, isOpen, ymd, parseYmd, pretty, toMin } from '../booking';
 import Img from './Img';
@@ -11,7 +11,6 @@ const STEPS = [
   { key: 'when', label: 'Date et heure' },
   { key: 'details', label: 'Coordonnées' },
 ];
-const LEVEL_CLASS = ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'emerald', 'ruby'];
 const ANY = 'N’importe quel styliste';
 const longDate = (d) => parseYmd(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 
@@ -34,6 +33,9 @@ function downloadIcs({ service, stylist, date, time, duration, ref }) {
   a.click();
   URL.revokeObjectURL(a.href);
 }
+
+const DIAL_CODE = '212'; // Maroc only for now
+const cleanLocal = (v) => v.replace(/\D/g, '').replace(/^0+/, '');
 
 const WEEK = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
 
@@ -87,6 +89,8 @@ export default function BookingPage({ initialService, onClose }) {
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [form, setForm] = useState({ name: '', phone: '', email: '', notes: '' });
+  const [local, setLocal] = useState('');
+  const setPhone = (l) => { setLocal(l); setForm((f) => ({ ...f, phone: cleanLocal(l) ? `+${DIAL_CODE}${cleanLocal(l)}` : '' })); };
   const [booked, setBooked] = useState([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [status, setStatus] = useState({ state: 'idle', msg: '' });
@@ -257,7 +261,6 @@ export default function BookingPage({ initialService, onClose }) {
                       <span className="bk-person__img"><Img src={s.image} label="" /></span>
                       <strong>{s.name}</strong>
                       <small>{s.specialty}</small>
-                      <span className={`badge badge--${LEVEL_CLASS[s.level - 1]}`}>Niveau {s.level} · {levels[s.level - 1]}</span>
                     </button>
                   ))}
                 </div>
@@ -295,7 +298,13 @@ export default function BookingPage({ initialService, onClose }) {
                 <h2>Vos coordonnées</h2>
                 <div className="bk-form__row">
                   <label>Nom complet *<input required autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
-                  <label>Téléphone (WhatsApp) *<input required type="tel" autoComplete="tel" pattern="[+0-9 ()\-]{7,}" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label>
+                  <label>Téléphone (WhatsApp) *
+                    <span className="bk-phone">
+                      <span className="bk-phone__code">🇲🇦 +212</span>
+                      <input required type="tel" inputMode="tel" autoComplete="tel-national" placeholder="6 12 34 56 78" pattern="[0-9 .\-]{6,}" value={local} onChange={(e) => setPhone(e.target.value)} />
+                    </span>
+                    <span className="opt">Saisissez votre numéro sans l’indicatif, par exemple 06 12 34 56 78 (Maroc).</span>
+                  </label>
                 </div>
                 <label>E-mail <em className="opt">(facultatif)</em><input type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
                 <label>Remarques <em className="opt">(facultatif)</em><textarea rows="3" placeholder="Longueur, inspiration, allergies…" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></label>
